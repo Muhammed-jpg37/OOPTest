@@ -1,5 +1,4 @@
 using UnityEngine;
-using UnityEngine.InputSystem;
 
 public class PlayerController : MonoBehaviour
 {
@@ -7,17 +6,16 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private int startingHealth = 100;
     [SerializeField] private int minimumHealth = 0;
     [SerializeField] private int maximumHealth = 100;
-    [SerializeField] private InputActionReference moveAction;
+    [SerializeField] private string startingWeaponName = "Starter Sword";
+    [SerializeField] private int startingWeaponDamage = 10;
 
     private int health;
+    private Weapon equippedWeapon;
 
     public int Health
     {
         get { return health; }
-        set
-        {
-            health = Mathf.Clamp(value, minimumHealth, maximumHealth);
-        }
+        set { health = Mathf.Clamp(value, minimumHealth, maximumHealth); }
     }
 
     public bool IsAlive
@@ -25,42 +23,47 @@ public class PlayerController : MonoBehaviour
         get { return Health > minimumHealth; }
     }
 
-    private void OnEnable()
+    public Weapon EquippedWeapon
     {
-        if (moveAction == null || moveAction.action == null)
-        {
-            Debug.LogError("Assign the Player/Move input action to Player Controller.", this);
-            return;
-        }
-
-        moveAction.action.Enable();
+        get { return equippedWeapon; }
     }
 
-    private void OnDisable()
+    private void OnValidate()
     {
-        if (moveAction != null && moveAction.action != null)
-        {
-            moveAction.action.Disable();
-        }
+        maximumHealth = Mathf.Max(minimumHealth, maximumHealth);
+        startingHealth = Mathf.Clamp(startingHealth, minimumHealth, maximumHealth);
     }
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    private void Start()
     {
         Health = startingHealth;
+        equippedWeapon = new Weapon(startingWeaponName, startingWeaponDamage);
     }
 
-    // Update is called once per frame
-    void Update()
+    private void Update()
     {
-        if (moveAction == null || moveAction.action == null)
-        {
-            return;
-        }
-
-        Vector2 input = Vector2.ClampMagnitude(moveAction.action.ReadValue<Vector2>(), 1f);
-        Vector3 movement = new Vector3(input.x, 0f, input.y);
+        float horizontal = Input.GetAxisRaw("Horizontal");
+        float vertical = Input.GetAxisRaw("Vertical");
+        Vector3 movement = new Vector3(horizontal, 0f, vertical).normalized;
 
         transform.Translate(movement * speed * Time.deltaTime, Space.World);
+    }
+
+    public void TakeDamage(int amount)
+    {
+        if (amount > 0 && IsAlive)
+        {
+            Health -= amount;
+            Debug.Log("Health: " + Health);
+        }
+    }
+
+    public void RestoreHealth(int amount)
+    {
+        if (amount > 0 && IsAlive)
+        {
+            Health += amount;
+            Debug.Log("Health: " + Health);
+        }
     }
 }
