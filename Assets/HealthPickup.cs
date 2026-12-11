@@ -4,7 +4,7 @@ public class HealthPickup : MonoBehaviour
 {
     [SerializeField] private int restoreAmount = 25;
 
-    private void OnTriggerEnter(Collider other)
+    private void OnTriggerEnter2D(Collider2D other)
     {
         PlayerController player = other.GetComponentInParent<PlayerController>();
         if (player == null || !player.IsAlive)
