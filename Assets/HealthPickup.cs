@@ -1,23 +1,18 @@
-using UnityEngine;
-
-public class HealthPickup : MonoBehaviour
+public class HealthPickup : Interactable
 {
-    [SerializeField] private int restoreAmount = 25;
-
-    private void OnTriggerEnter2D(Collider2D other)
+    private void Reset()
     {
-        PlayerController player = other.GetComponentInParent<PlayerController>();
-        if (player == null || !player.IsAlive)
-        {
-            return;
-        }
+        amount = 25;
+    }
 
-        int previousHealth = player.Health;
-        player.RestoreHealth(restoreAmount);
+    protected override bool CanApply(PlayerController player)
+    {
+        return player.IsAlive && player.Health < player.MaximumHealth;
+    }
 
-        if (player.Health > previousHealth)
-        {
-            Destroy(gameObject);
-        }
+    protected override void Apply(PlayerController player)
+    {
+        base.Apply(player);
+        player.RestoreHealth(amount);
     }
 }

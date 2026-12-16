@@ -18,6 +18,11 @@ public class PlayerController : MonoBehaviour
         set { health = Mathf.Clamp(value, minimumHealth, maximumHealth); }
     }
 
+    public int MaximumHealth
+    {
+        get { return maximumHealth; }
+    }
+
     public bool IsAlive
     {
         get { return Health > minimumHealth; }

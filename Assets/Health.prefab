@@ -142,7 +142,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6eb50b1f0e5bd6146bf45af88d0ef647, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HealthPickup
-  restoreAmount: 25
+  amount: 25
 --- !u!50 &8668431866720520026
 Rigidbody2D:
   serializedVersion: 5

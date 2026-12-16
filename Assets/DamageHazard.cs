@@ -1,17 +1,8 @@
-using UnityEngine;
-
-public class DamageHazard : MonoBehaviour
+public class DamageHazard : Interactable
 {
-    [SerializeField] private int damage = 20;
-
-    private void OnTriggerEnter2D(Collider2D other)
+    protected override void Apply(PlayerController player)
     {
-        PlayerController player = other.GetComponentInParent<PlayerController>();
-        if (player != null)
-        {
-            player.TakeDamage(damage);
-            Destroy(gameObject);    
-        }
-        
+        base.Apply(player);
+        player.TakeDamage(amount);
     }
 }
