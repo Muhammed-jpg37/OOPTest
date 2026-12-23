@@ -1,4 +1,4 @@
-public class Weapon
+public class Weapon : IDescribable
 {
     private readonly string name;
     private readonly int damage;
@@ -17,5 +17,10 @@ public class Weapon
     {
         this.name = name;
         this.damage = damage;
+    }
+
+    public string Describe()
+    {
+        return Name + " (damage " + Damage + ")";
     }
 }

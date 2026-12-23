@@ -2,9 +2,15 @@ public class HealthPickup : Interactable
 {
     private void Reset()
     {
-        amount = 25;
+        Amount = 25;
     }
 
+    public override string Describe()
+    {
+        return "Heal: " + base.Describe();
+    }
+
+    // At full health the pickup stays for later.
     protected override bool CanApply(PlayerController player)
     {
         return player.IsAlive && player.Health < player.MaximumHealth;
@@ -12,7 +18,6 @@ public class HealthPickup : Interactable
 
     protected override void Apply(PlayerController player)
     {
-        base.Apply(player);
-        player.RestoreHealth(amount);
+        player.RestoreHealth(Amount);
     }
 }
